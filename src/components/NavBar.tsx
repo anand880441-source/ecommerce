@@ -40,6 +40,11 @@ function NavBar() {
             About
           </Link>
         </li>
+        <li>
+          <Link href="/cart" className="text-sm font-medium text-slate-700 transition-colors hover:text-emerald-700 sm:text-base">
+            Cart
+          </Link>
+        </li>
       </ul>
     </nav>
   );

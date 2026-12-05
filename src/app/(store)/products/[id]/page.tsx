@@ -6,11 +6,14 @@ import PreviousPageButton from "@/components/PreviousPageButton";
 import NavBar from "@/components/NavBar";
 import ProductProps from "@/types/products";
 import fetchApi from "@/context/apiRequest";
+import { useCartStore } from "@/store/cartStore";
+import { toast } from "sonner";
 
-type Product = ProductProps["product"]
+type Product = ProductProps["product"];
 
 export default function ProductPage() {
   const { id } = useParams<{ id: string }>();
+  const addToCart = useCartStore((state) => state.addToCart);
 
   const [product, setProduct] = useState<Product | null>(null);
   const [loading, setLoading] = useState(true);
@@ -65,6 +68,11 @@ export default function ProductPage() {
     );
   }
 
+  const handleAddToCart = () => {
+    addToCart(product);
+    toast.success("Added to cart!");
+  };
+
   return (
     <main className="min-h-screen bg-slate-50">
       <NavBar />
@@ -85,7 +93,9 @@ export default function ProductPage() {
               {product.category}
             </span>
 
-            <h1 className="text-3xl font-bold text-slate-900">{product.name}</h1>
+            <h1 className="text-3xl font-bold text-slate-900">
+              {product.name}
+            </h1>
 
             <p className="text-2xl font-semibold text-emerald-700">
               ₹{product.price.toLocaleString("en-IN")}
@@ -101,6 +111,7 @@ export default function ProductPage() {
               <button
                 type="button"
                 className="rounded-md bg-emerald-700 px-5 py-2.5 font-medium text-white transition hover:bg-emerald-800"
+                onClick={handleAddToCart}
               >
                 Add to Cart
               </button>
