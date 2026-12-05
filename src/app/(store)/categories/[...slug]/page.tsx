@@ -35,7 +35,7 @@ function Page() {
 
   return (
     <main className="min-h-screen bg-slate-50">
-      <NavBar />
+      {/* <NavBar /> */}
       <div className="mx-auto max-w-6xl px-4 py-6">
         <PreviousPageButton />
         {products.length === 0 ? (

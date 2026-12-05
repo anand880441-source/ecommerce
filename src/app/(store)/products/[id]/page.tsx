@@ -75,7 +75,7 @@ export default function ProductPage() {
 
   return (
     <main className="min-h-screen bg-slate-50">
-      <NavBar />
+      {/* <NavBar /> */}
       <div className="mx-auto max-w-5xl space-y-6 px-4 py-6">
         <PreviousPageButton />
 

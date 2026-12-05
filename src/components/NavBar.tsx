@@ -19,7 +19,7 @@ function NavBar() {
 
       <ul className="m-0 flex list-none items-center gap-3 p-0 sm:gap-6">
         <li>
-          <Link href="/" className="text-sm font-medium text-slate-700 transition-colors hover:text-emerald-700 sm:text-base">
+          <Link href="/home" className="text-sm font-medium text-slate-700 transition-colors hover:text-emerald-700 sm:text-base">
             Home
           </Link>
         </li>
@@ -46,6 +46,11 @@ function NavBar() {
         <li>
           <Link href="/cart" className="text-sm font-medium text-slate-700 transition-colors hover:text-emerald-700 sm:text-base">
             Cart
+          </Link>
+        </li>
+        <li>
+          <Link href="/profile" className="text-sm font-medium text-slate-700 transition-colors hover:text-emerald-700 sm:text-base">
+            Profile
           </Link>
         </li>
       </ul>
