@@ -35,7 +35,7 @@ export default function ProductCard({ product }: ProductProps) {
 
           <Link
             href={`/products/${product._id}`}
-            className="rounded-md bg-blue-400 px-4 py-2 text-sm text-white transition hover:bg-blue-500"
+            className="rounded-md bg-emerald-700 px-4 py-2 text-sm text-white transition hover:bg-emerald-800"
           >
             View Details
           </Link>
