@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import React from 'react';
+import SearchBar from './SearchBar';
 
 function NavBar() {
   return (
@@ -13,6 +14,8 @@ function NavBar() {
           />
         </Link>
       </div>
+
+      <SearchBar />
 
       <ul className="m-0 flex list-none items-center gap-3 p-0 sm:gap-6">
         <li>
