@@ -38,7 +38,6 @@ export default function ProductsPage() {
 
   return (
     <main className="min-h-screen bg-slate-50">
-      {/* <NavBar /> */}
       <div className="mx-auto max-w-6xl px-4 py-6">
         <PreviousPageButton />
         <h1 className="mb-6 text-2xl font-bold text-slate-900">Our Products</h1>

@@ -1,6 +1,5 @@
 "use client";
 
-import NavBar from "@/components/NavBar";
 import PreviousPageButton from "@/components/PreviousPageButton";
 import ProductCard from "@/components/ProductCard";
 import fetchApi from "@/context/apiRequest";
@@ -35,7 +34,6 @@ function Page() {
 
   return (
     <main className="min-h-screen bg-slate-50">
-      {/* <NavBar /> */}
       <div className="mx-auto max-w-6xl px-4 py-6">
         <PreviousPageButton />
         {products.length === 0 ? (

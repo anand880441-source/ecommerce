@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import PreviousPageButton from "@/components/PreviousPageButton";
-import NavBar from "@/components/NavBar";
 import ProductProps from "@/types/products";
 import fetchApi from "@/context/apiRequest";
 import { useCartStore } from "@/store/cartStore";
@@ -46,7 +45,6 @@ export default function ProductPage() {
   if (loading) {
     return (
       <main className="min-h-screen bg-slate-50">
-        <NavBar />
         <p className="mx-auto max-w-5xl px-4 py-6 text-slate-600">
           Loading product details...
         </p>
@@ -57,7 +55,6 @@ export default function ProductPage() {
   if (error || !product) {
     return (
       <main className="min-h-screen bg-slate-50">
-        <NavBar />
         <div className="mx-auto max-w-5xl px-4 py-6">
           <PreviousPageButton />
           <p className="font-medium text-red-700">
@@ -75,7 +72,6 @@ export default function ProductPage() {
 
   return (
     <main className="min-h-screen bg-slate-50">
-      {/* <NavBar /> */}
       <div className="mx-auto max-w-5xl space-y-6 px-4 py-6">
         <PreviousPageButton />
 

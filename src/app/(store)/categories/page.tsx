@@ -1,6 +1,5 @@
 "use client";
 
-import NavBar from "@/components/NavBar";
 import fetchApi from "@/context/apiRequest";
 import ProductProps from "@/types/products";
 import Link from "next/link";
@@ -33,7 +32,6 @@ export default function CategoriesPage() {
   if (categories === null) {
     return (
       <main className="min-h-screen bg-slate-50">
-        {/* <NavBar /> */}
         <p className="mx-auto max-w-6xl px-4 py-6 text-slate-600">
           Loading categories...
         </p>
@@ -43,7 +41,6 @@ export default function CategoriesPage() {
 
   return (
     <main className="min-h-screen bg-slate-50">
-      {/* <NavBar /> */}
       <div className="mx-auto max-w-6xl space-y-4 px-4 py-6">
         <h1 className="text-2xl font-bold text-slate-900">All Categories</h1>
 

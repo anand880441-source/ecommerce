@@ -2,7 +2,6 @@
 
 import { useCartStore } from "@/store/cartStore";
 import Link from "next/link";
-import NavBar from "@/components/NavBar";
 import {toast} from "sonner";
 
 export default function CartPage() {
@@ -18,7 +17,6 @@ export default function CartPage() {
 
   return (
     <main className="min-h-screen bg-slate-100">
-      {/* <NavBar /> */}
       <div className="mx-auto max-w-5xl px-4 py-10">
         <h1 className="mb-2 text-3xl font-bold text-slate-900">
           Shopping Cart

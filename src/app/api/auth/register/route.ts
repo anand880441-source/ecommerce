@@ -3,6 +3,7 @@ import { connectDB } from "@/lib/database";
 import { registerSchema } from "@/lib/validations/auth";
 import User from "@/models/User";
 import { hashPassword } from "@/lib/auth/password";
+import { generateToken } from "@/lib/auth/token";
 
 import { z } from "zod";
 
@@ -49,6 +50,8 @@ export async function POST(request: Request) {
       password: hashedPassword,
     });
 
+    const token = await generateToken(user._id.toString());
+
     return Response.json(
       {
         success: true,
@@ -59,7 +62,12 @@ export async function POST(request: Request) {
           email: user.email,
         },
       },
-      { status: 201 }
+      {
+        status: 201,
+        headers: {
+          "Set-Cookie": `auth-token=${token}; HttpOnly; Path=/; Max-Age=604800; SameSite=Lax${process.env.NODE_ENV === "production" ? "; Secure" : ""}`,
+        },
+      }
     );
 
   } catch (error) {

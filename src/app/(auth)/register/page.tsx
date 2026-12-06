@@ -2,6 +2,8 @@
 
 import { registerSchema } from "@/lib/validations/auth";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import z from "zod";
 
@@ -10,12 +12,41 @@ type RegisterFormData = z.infer<typeof registerSchema>
 
 export default function RegisterPage() {
 
+  const router = useRouter();
+
+  const [loading, setLoading] = useState(false);
+  const [message, setMessage] = useState("");
+
   const {register, handleSubmit, formState: {errors},} = useForm<RegisterFormData>({
     resolver : zodResolver(registerSchema)
   })
 
-  const onSubmit = (data: RegisterFormData)  => {
-    console.log(data)
+  const onSubmit = async(data: RegisterFormData)  => {
+    try{
+      setLoading(true);
+      setMessage("");
+
+      const response = await fetch('/api/auth/register', {
+        method: "POST",
+        headers : {"Content-Type": "application/json"},
+        body: JSON.stringify(data)
+      })
+
+      const result = await response.json();
+
+      if(!response.ok){
+        setMessage(result.message || "Register failed!");
+        return;
+      }
+
+      router.push("/home")
+      router.refresh()
+
+    } catch(error){
+      setMessage("Something went wrong. Please try again.");
+    } finally {
+      setLoading(false)
+    }
   }
 
   return (
@@ -65,12 +96,18 @@ export default function RegisterPage() {
             )}
           </div>
 
+          {message && (
+            <p className="text-center text-sm text-red-500">
+              {message}
+            </p>
+          )}
+
           <button
 
             type="submit"
             className="w-full rounded-md bg-emerald-700 px-4 py-3 font-medium text-white transition hover:bg-emerald-800"
           >
-            Register
+            {loading ? "Registering..." : "Register"}
           </button>
         </form>
 
