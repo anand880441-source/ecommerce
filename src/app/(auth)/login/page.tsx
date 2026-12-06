@@ -1,5 +1,22 @@
+"use client"
+
+import { loginSchema } from "@/lib/validations/auth";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm } from "react-hook-form";
+import z from "zod";
+
+type LoginFormData = z.infer<typeof loginSchema>
 
 export default function LoginPage() {
+
+  const {register, handleSubmit, formState : {errors}} = useForm<LoginFormData>({
+    resolver: zodResolver(loginSchema)
+  })
+
+  const onSubmit = (data: LoginFormData) => {
+    console.log(data)
+  }
+
   return (
     <main className="flex min-h-screen items-center justify-center bg-slate-50 p-6">
       <div className="w-full max-w-md rounded-xl border border-slate-200 bg-white p-8 shadow-sm">
@@ -7,23 +24,31 @@ export default function LoginPage() {
           Welcome Back
         </h1>
 
-        <form className="space-y-4">
+        <form className="space-y-4" onSubmit={handleSubmit(onSubmit)} noValidate>
           <div>
             <label className="mb-1 block text-sm font-medium text-slate-700">Email Address</label>
             <input
+            {...register("email")}
               type="email"
               placeholder="Enter your email"
               className="w-full rounded-md border border-slate-300 px-3 py-2.5 text-slate-900 placeholder:text-slate-400 focus:border-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-100"
             />
+            {errors.email && (
+              <p className="mt-1, text-sm text-red-500">{errors.email.message}</p>
+            )}
           </div>
 
           <div>
             <label className="mb-1 block text-sm font-medium text-slate-700">Password</label>
             <input
+            {...register("password")}
               type="password"
               placeholder="Enter your password"
               className="w-full rounded-md border border-slate-300 px-3 py-2.5 text-slate-900 placeholder:text-slate-400 focus:border-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-100"
             />
+            {errors.password && (
+              <p className="mt-1, text-sm text-red-500">{errors.password.message}</p>
+            )}
           </div>
 
           <button

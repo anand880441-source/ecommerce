@@ -14,5 +14,6 @@ export async function connectDB() {
 
   } catch (error) {
     console.log("Database connection failed:", error);
+    throw error;
   }
 }

@@ -1,10 +1,11 @@
-import Link from "next/link";
+
 import { redirect } from "next/navigation";
-import React from "react";
+
+export const instant = false;
 
 function Home() {
   return (
-    redirect('/login')
+    redirect("/login")
   );
 }
 
