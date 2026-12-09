@@ -7,7 +7,6 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import z from "zod";
 
-
 type RegisterFormData = z.infer<typeof registerSchema>
 
 export default function RegisterPage() {

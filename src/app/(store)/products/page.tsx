@@ -1,6 +1,5 @@
 "use client";
 
-import NavBar from "@/components/NavBar";
 import PreviousPageButton from "@/components/PreviousPageButton";
 import ProductCard from "@/components/ProductCard";
 import fetchApi from "@/context/apiRequest";

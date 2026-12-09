@@ -6,15 +6,14 @@ import {toast} from "sonner";
 
 export default function CartPage() {
   const cart = useCartStore((state) => state.cart);
+  
   const increaseQuantity = useCartStore((state) => state.increaseQuantity);
   const decreaseQuantity = useCartStore((state) => state.decreaseQuantity);
   const removeFromCart = useCartStore((state) => state.removeFromCart);
-  const total = cart.reduce(
-    (total, item) => total + item.price * item.quantity,
-    0,
-  );
-  const itemCount = cart.reduce((count, item) => count + item.quantity, 0);
 
+  const total = cart.reduce((total, item) => total + item.price * item.quantity,0);
+  const itemCount = cart.reduce((count, item) => count + item.quantity, 0);
+ 
   return (
     <main className="min-h-screen bg-slate-100">
       <div className="mx-auto max-w-5xl px-4 py-10">
@@ -59,12 +58,12 @@ export default function CartPage() {
                       <button
                         type="button"
                         onClick={() => {decreaseQuantity(item._id); toast.success(`Removed ${item.name} from cart`)}}
-                        className="h-8 w-8 rounded border border-slate-300 bg-white font-semibold hover:bg-slate-100"
+                        className="h-8 w-8 rounded border border-slate-300 bg-white font-semibold hover:bg-slate-100 text-emerald-700"
                         aria-label={`Decrease ${item.name} quantity`}
                       >
                         -
                       </button>
-                      <span className="min-w-8 text-center font-medium">
+                      <span className="min-w-8 text-center font-medium text-black">
                         {item.quantity}
                       </span>
                       <button
@@ -97,7 +96,7 @@ export default function CartPage() {
               </h2>
               <div className="flex justify-between border-b border-slate-200 pb-4 text-slate-600">
                 <span>Items</span>
-                <span>{itemCount}</span>
+                <span className="text-black">{itemCount}</span>
               </div>
               <div className="flex justify-between py-4 text-lg font-bold text-slate-900">
                 <span>Total</span>

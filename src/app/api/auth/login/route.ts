@@ -26,6 +26,37 @@ export async function POST(request: Request) {
 
     const { email, password } = result.data;
 
+    const adminEmail = process.env.ADMIN_EMAIL;
+    const adminPassword = process.env.ADMIN_PASSWORD;
+
+    if (
+      adminEmail &&
+      adminPassword &&
+      email.toLowerCase().trim() === adminEmail &&
+      password === adminPassword
+    ) {
+      const token = await generateToken("admin", "admin")
+
+      return Response.json(
+        {
+          success: true,
+          message: "Admin Login Successfully!",
+          user: {
+            id: "admin",
+            name: "Admin",
+            email: adminEmail,
+            role: "admin",
+          },
+        },
+        {
+          status: 200,
+          headers: {
+            "Set-Cookie": `auth-token=${token}; HttpOnly; Path=/; Max-Age=604800; SameSite=Lax${process.env.NODE_ENV === "production" ? "; Secure" : ""}`,
+          },
+        },
+      );
+    }
+
     await connectDB();
 
     const user = await User.findOne({ email });
@@ -42,8 +73,6 @@ export async function POST(request: Request) {
 
     const validePassword = await verifyPassword(password, user.password);
 
-    const token = await generateToken(user._id.toString());
-
     if (!validePassword) {
       return Response.json(
         {
@@ -54,6 +83,8 @@ export async function POST(request: Request) {
       );
     }
 
+    const token = await generateToken(user._id.toString(), "user");
+
     return Response.json(
       {
         success: true,
@@ -62,6 +93,7 @@ export async function POST(request: Request) {
           id: user._id,
           name: user.name,
           email: user.email,
+          role: "user",
         },
       },
       {

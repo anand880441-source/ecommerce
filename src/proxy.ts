@@ -9,6 +9,7 @@ export function proxy(request: NextRequest) {
   const protectedRoutes = [
     "/profile",
     "/cart",
+    "/admin"
   ];
 
   const isProtectedRoute = protectedRoutes.some(
@@ -40,5 +41,6 @@ export const config = {
     "/cart/:path*",
     "/login",
     "/register",
+    "/admin/:path*",
   ],
 };

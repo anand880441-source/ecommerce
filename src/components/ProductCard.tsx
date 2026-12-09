@@ -1,6 +1,5 @@
 "use client";
 
-import { useCartStore } from "@/store/cartStore";
 import ProductProps from "@/types/products";
 import Link from "next/link";
 

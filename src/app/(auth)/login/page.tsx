@@ -44,7 +44,11 @@ export default function LoginPage() {
         return;
       }
 
-      router.push("/home");
+      if (result.user?.role === "admin") {
+        router.push("/admin");
+      } else {
+        router.push("/home");
+      }
       router.refresh();
 
     } catch (error) {

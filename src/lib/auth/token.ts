@@ -1,11 +1,16 @@
-import { jwtVerify, SignJWT } from "jose"
+import { JWTPayload, jwtVerify, SignJWT } from "jose"
 
 
 const secret = new TextEncoder().encode(
     process.env.JWT_SECRET
 )
 
-export async function generateToken(userId: string){
+export interface TokenPayload extends JWTPayload {
+    userId: string,
+    role: "user" | "admin"
+}
+
+export async function generateToken(userId: string, role: "user" | "admin" = "user"){
     const token = await new SignJWT({userId})
     .setProtectedHeader({alg: "HS256"})
     .setIssuedAt()
@@ -19,7 +24,7 @@ export async function verifyToken(token: string){
     try{
         const {payload} = await jwtVerify(token, secret);
         
-        return payload;
+        return payload as TokenPayload;
     }catch(error){
         return null;
     }

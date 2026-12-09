@@ -5,7 +5,7 @@ export const instant = false;
 
 function Home() {
   return (
-    redirect("/login")
+    redirect("/home")
   );
 }
 
